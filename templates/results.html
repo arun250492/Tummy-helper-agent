@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row gx-4 gy-4">
+  <div class="col-12">
+    <div class="summary-panel rounded-4 shadow-lg overflow-hidden">
+      <div class="p-4 p-md-5 bg-gradient text-white">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+          <div>
+            <h1 class="display-6 fw-semibold mb-2">Your personalized food picks</h1>
+            <p class="lead text-white-75 mb-3">Browse tasty suggestions tailored to your taste, climate, and health goals.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge badge-glow bg-white text-dark"><i class="bi bi-person-fill me-1"></i> {{ profile.name }}</span>
+              <span class="badge badge-glow bg-white text-dark"><i class="bi bi-pepper-hot me-1"></i> {{ profile.taste }}</span>
+              <span class="badge badge-glow bg-white text-dark"><i class="bi bi-heart-fill me-1"></i> {{ profile.health_focus }}</span>
+            </div>
+          </div>
+          <a href="{{ url_for('index') }}" class="btn btn-light btn-lg">Refine choices</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+      {% for card in cards %}
+      <div class="col">
+        <div class="card recommendation-card h-100 shadow-sm overflow-hidden">
+          <div class="position-relative">
+            <img src="{{ card.image_url }}" class="card-img-top" alt="{{ card.title }}" />
+            <div class="card-badge bg-primary text-white"><i class="bi bi-fire"></i> Top Suggestion</div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">{{ card.title }}</h5>
+            <p class="card-text text-muted">{{ card.description }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-lg-10 mx-auto">
+    <div class="card mt-4 border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h5 class="mb-0">Recommendation details</h5>
+          <span class="badge bg-secondary">Model: {{ model }}</span>
+        </div>
+        <pre class="bg-light p-3 rounded-3 small">{{ result_text }}</pre>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

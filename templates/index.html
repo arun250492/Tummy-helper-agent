@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row gx-4 gy-4">
+  <div class="col-12">
+    <section class="hero-card p-4 p-md-5 rounded-4 shadow-lg text-white position-relative overflow-hidden">
+      <div class="hero-overlay"></div>
+      <div class="row align-items-center">
+        <div class="col-md-7">
+          <span class="badge bg-success mb-3">Smart food discovery</span>
+          <h1 class="display-5 fw-semibold">Discover your next favorite meal.</h1>
+          <p class="lead">Personalized food suggestions for taste, weather, health, and local culture. Beautiful cards, clear choices, and healthy inspirations.</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="badge bg-white text-dark p-3 rounded-pill"><i class="bi bi-cloud-sun me-2"></i>Climate-aware</span>
+            <span class="badge bg-white text-dark p-3 rounded-pill"><i class="bi bi-heart-pulse me-2"></i>Health-first</span>
+            <span class="badge bg-white text-dark p-3 rounded-pill"><i class="bi bi-translate me-2"></i>Regional language</span>
+          </div>
+        </div>
+        <div class="col-md-5 text-center">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=700&q=80" class="img-fluid rounded-4 shadow" alt="Delicious food" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-lg-8 mx-auto">
+    <div class="card shadow-sm border-0 overflow-hidden mb-4">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-3">Tell us about your taste and preferences</h2>
+        <form method="post" class="row g-3">
+          <div class="col-md-6">
+            <label for="name" class="form-label">Name</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white"><i class="bi bi-person-circle text-primary"></i></span>
+              <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" value="Guest" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="language" class="form-label">Preferred language</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white"><i class="bi bi-translate text-success"></i></span>
+              <input type="text" class="form-control" id="language" name="language" placeholder="English, Hindi, Tamil..." value="English" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="taste" class="form-label">Taste preferences</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white"><i class="bi bi-flame-fill text-danger"></i></span>
+              <input type="text" class="form-control" id="taste" name="taste" placeholder="e.g. spicy, sweet, savory" value="spicy, comfort" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="diet" class="form-label">Dietary needs</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white"><i class="bi bi-leaf-fill text-success"></i></span>
+              <input type="text" class="form-control" id="diet" name="diet" placeholder="e.g. vegetarian, keto" value="vegetarian" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="climate" class="form-label">Climate</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white"><i class="bi bi-droplet-half text-info"></i></span>
+              <input type="text" class="form-control" id="climate" name="climate" placeholder="e.g. humid, cold" value="humid" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="region" class="form-label">Region</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white"><i class="bi bi-geo-alt-fill text-warning"></i></span>
+              <input type="text" class="form-control" id="region" name="region" placeholder="e.g. Bangalore" value="Bangalore" />
+            </div>
+          </div>
+          <div class="col-12">
+            <label for="health_focus" class="form-label">Health focus</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white"><i class="bi bi-heart-fill text-danger"></i></span>
+              <input type="text" class="form-control" id="health_focus" name="health_focus" placeholder="e.g. high protein, low sugar" value="healthy options preferred" />
+            </div>
+          </div>
+          <div class="col-12 text-end">
+            <button type="submit" class="btn btn-gradient btn-lg px-5">Find my meals</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+      <div class="col">
+        <div class="feature-card p-4 rounded-4 h-100 shadow-sm">
+          <div class="feature-icon text-primary"><i class="bi bi-stars"></i></div>
+          <h5>Fresh ideas</h5>
+          <p class="mb-0 text-muted">The assistant suggests new combos and regional dishes you may not have tried yet.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature-card p-4 rounded-4 h-100 shadow-sm">
+          <div class="feature-icon text-success"><i class="bi bi-activity"></i></div>
+          <h5>Healthy swaps</h5>
+          <p class="mb-0 text-muted">Health-forward alternatives are highlighted so you can eat well without compromise.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature-card p-4 rounded-4 h-100 shadow-sm">
+          <div class="feature-icon text-warning"><i class="bi bi-chat-square-heart"></i></div>
+          <h5>Easy follow-up</h5>
+          <p class="mb-0 text-muted">Feedback is captured so future recommendations get smarter and more aligned with your taste.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
